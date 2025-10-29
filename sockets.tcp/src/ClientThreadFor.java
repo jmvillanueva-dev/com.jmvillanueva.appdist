@@ -4,15 +4,34 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 
-public class ClientThread02 extends Thread {
+public class ClientThreadFor extends Thread {
 
     private Socket clientSocket;
 
     // Definir arreglos de preguntas y respuestas
-    String [] questions = {"Cuál es la capital de Ecuador?", "Cuánto es 2 + 2?", "Cuánto es 6-5?"};
-    String [] answers = {"quito","4","1"};
+    String[] questions = {
+            "¿Cuál es el país más grande del mundo?",
+            "¿En qué continente se encuentra Egipto?",
+            "¿Quién pintó la Mona Lisa?",
+            "¿Cuál es el río más largo del mundo?",
+            "¿En qué año llegó el hombre a la Luna?",
+            "¿Cuál es el océano más grande del planeta?",
+            "¿Qué científico propuso la teoría de la relatividad?",
+            "¿Cuál es el idioma más hablado del mundo?"
+    };
 
-    public ClientThread02(Socket clientSocket) {
+    String[] answers = {
+            "rusia",
+            "africa",
+            "leonardo da vinci",
+            "amazonas",
+            "1969",
+            "pacifico",
+            "albert einstein",
+            "mandarin"
+    };
+
+    public ClientThreadFor(Socket clientSocket) {
         this.clientSocket = clientSocket;
     }
 
@@ -30,11 +49,12 @@ public class ClientThread02 extends Thread {
                 for (int i = 0; i < questions.length; i++) {
                     // Enviar datos
                     String sendData = questions[i];
-                    output.println(answer + sendData);
+                    output.println(answer + "[P" + (i+1)  + "] " +sendData);
 
                     // Recibir datos
                     String receiveData = input.readLine();
                     System.out.println("[Cliente] >> " + receiveData);
+                    receiveData = receiveData.trim().toLowerCase();
 
                     if (receiveData.equals(answers[i])) {
                         answer =  "Correcto ";
@@ -44,7 +64,7 @@ public class ClientThread02 extends Thread {
                     }
                 }
 
-                output.println("[Puntaje Total]:  " + counter +"/3");
+                output.println(answer + "[Puntaje Total]:  " + counter +"/8");
                 clientSocket.close();
                 break;
             }

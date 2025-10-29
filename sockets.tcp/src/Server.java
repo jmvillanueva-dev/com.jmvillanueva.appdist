@@ -20,8 +20,8 @@ public class Server {
                 ClientThread thread = new ClientThread(clientSocket);
                 thread.start();
                 */
-                ClientThread02 thread02 = new ClientThread02(clientSocket);
-                thread02.start();
+                ClientThreadFor threadFor = new ClientThreadFor(clientSocket);
+                threadFor.start();
             }
 
 

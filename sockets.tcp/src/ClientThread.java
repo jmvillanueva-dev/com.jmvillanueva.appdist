@@ -54,6 +54,7 @@ public class ClientThread extends Thread {
                 receiveData = input.readLine();
                 System.out.println("[Cliente] >> " + receiveData);
 
+
                 if (receiveData.equals("1")) {
                     answer =  "Correcto";
                     counter += 1;
