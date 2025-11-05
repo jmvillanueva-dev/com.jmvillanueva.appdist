@@ -17,7 +17,7 @@ public class ServerRMI {
 
             // 3. Vincular la implementacion de la interfaz con un nombre especifico
             registry.rebind("RemoteClient", remoteObject);
-            System.out.println(">> Server ready!");
+            System.out.println(">> server.rmi.ejemplo1.Server ready!");
         } catch (RemoteException e) {
             e.printStackTrace();
         }

@@ -1,4 +1,5 @@
-import java.rmi.RemoteException;
+package server.rmi.ejemplo1;
+
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 

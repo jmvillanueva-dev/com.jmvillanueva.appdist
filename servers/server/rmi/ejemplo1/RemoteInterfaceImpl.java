@@ -1,3 +1,5 @@
+package server.rmi.ejemplo1;
+
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 
